@@ -1,0 +1,197 @@
+table cronograma
+	lineageTag: cronograma
+
+	column id
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-id
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column wbs
+		dataType: string
+		summarizeBy: none
+		lineageTag: cronograma-wbs
+		sourceColumn: wbs
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarefa
+		dataType: string
+		summarizeBy: none
+		lineageTag: cronograma-tarefa
+		sourceColumn: tarefa
+
+		annotation SummarizationSetBy = Automatic
+
+	column fase
+		dataType: string
+		summarizeBy: none
+		lineageTag: cronograma-fase
+		sourceColumn: fase
+
+		annotation SummarizationSetBy = Automatic
+
+	column responsavel
+		dataType: string
+		summarizeBy: none
+		lineageTag: cronograma-responsavel
+		sourceColumn: responsavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio_baseline
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		lineageTag: cronograma-inicio_baseline
+		sourceColumn: inicio_baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_baseline
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		lineageTag: cronograma-fim_baseline
+		sourceColumn: fim_baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column duracao_dias_uteis
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-duracao_dias_uteis
+		sourceColumn: duracao_dias_uteis
+
+		annotation SummarizationSetBy = Automatic
+
+	column inicio_real
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		lineageTag: cronograma-inicio_real
+		sourceColumn: inicio_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_real
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		lineageTag: cronograma-fim_real
+		sourceColumn: fim_real
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_previsto
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		lineageTag: cronograma-fim_previsto
+		sourceColumn: fim_previsto
+
+		annotation SummarizationSetBy = Automatic
+
+	column percentual_concluido
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-percentual_concluido
+		sourceColumn: percentual_concluido
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_baseline
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-custo_baseline
+		sourceColumn: custo_baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column predecessoras
+		dataType: string
+		summarizeBy: none
+		lineageTag: cronograma-predecessoras
+		sourceColumn: predecessoras
+
+		annotation SummarizationSetBy = Automatic
+
+	column marco
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-marco
+		sourceColumn: marco
+
+		annotation SummarizationSetBy = Automatic
+
+	column caminho_critico
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-caminho_critico
+		sourceColumn: caminho_critico
+
+		annotation SummarizationSetBy = Automatic
+
+	column folga_total_dias
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-folga_total_dias
+		sourceColumn: folga_total_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_planejado_pv
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-valor_planejado_pv
+		sourceColumn: valor_planejado_pv
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_agregado_ev
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-valor_agregado_ev
+		sourceColumn: valor_agregado_ev
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_real_ac
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-custo_real_ac
+		sourceColumn: custo_real_ac
+
+		annotation SummarizationSetBy = Automatic
+
+	column desvio_prazo_dias
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: cronograma-desvio_prazo_dias
+		sourceColumn: desvio_prazo_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cronograma = m
+		mode: import
+		source =
+			let
+				Fonte = Csv.Document(File.Contents(CaminhoDados & "cronograma.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+			in
+				Cabecalhos
+
+	annotation PBI_ResultType = Table

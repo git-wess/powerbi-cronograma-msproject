@@ -1,0 +1,3 @@
+relationship riscos-cronograma
+	fromColumn: riscos.tarefa_afetada
+	toColumn: cronograma.tarefa

@@ -1,0 +1,77 @@
+table riscos
+	lineageTag: riscos
+
+	column id_risco
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-id_risco
+		sourceColumn: id_risco
+
+		annotation SummarizationSetBy = Automatic
+
+	column risco
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-risco
+		sourceColumn: risco
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-categoria
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column probabilidade
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-probabilidade
+		sourceColumn: probabilidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column impacto
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-impacto
+		sourceColumn: impacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column tarefa_afetada
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-tarefa_afetada
+		sourceColumn: tarefa_afetada
+
+		annotation SummarizationSetBy = Automatic
+
+	column plano_resposta
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-plano_resposta
+		sourceColumn: plano_resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		summarizeBy: none
+		lineageTag: riscos-status
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition riscos = m
+		mode: import
+		source =
+			let
+				Fonte = Csv.Document(File.Contents(CaminhoDados & "riscos.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+			in
+				Cabecalhos
+
+	annotation PBI_ResultType = Table

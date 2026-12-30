@@ -1,0 +1,49 @@
+table curva_s
+	lineageTag: curva_s
+
+	column mes
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		lineageTag: curva_s-mes
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column pv_acumulado
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: curva_s-pv_acumulado
+		sourceColumn: pv_acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ev_acumulado
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: curva_s-ev_acumulado
+		sourceColumn: ev_acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ac_acumulado
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: curva_s-ac_acumulado
+		sourceColumn: ac_acumulado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition curva_s = m
+		mode: import
+		source =
+			let
+				Fonte = Csv.Document(File.Contents(CaminhoDados & "curva_s.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true])
+			in
+				Cabecalhos
+
+	annotation PBI_ResultType = Table

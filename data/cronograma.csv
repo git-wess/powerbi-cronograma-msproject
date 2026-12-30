@@ -1,0 +1,18 @@
+id,wbs,tarefa,fase,responsavel,inicio_baseline,fim_baseline,duracao_dias_uteis,inicio_real,fim_real,fim_previsto,percentual_concluido,custo_baseline,predecessoras,marco,caminho_critico,folga_total_dias,valor_planejado_pv,valor_agregado_ev,custo_real_ac,desvio_prazo_dias
+1,1.1,Mobilização e canteiro,Mobilização,Eng. Residente,2026-07-01,2026-07-31,23,2026-07-01,2026-07-31,2026-07-31,100,850000,,0,1,0,850000,850000,850000,0
+2,1.2,Licenças e alvarás,Mobilização,Meio Ambiente,2026-07-01,2026-08-15,33,2026-07-01,2026-08-20,2026-08-20,100,320000,,0,0,15,320000,320000,320000,5
+3,2.1,Terraplenagem,Infraestrutura,Eng. Civil,2026-08-03,2026-10-30,64,2026-08-03,2026-11-09,2026-11-09,100,4200000,1,0,1,0,4200000,4200000,4200000,10
+4,2.2,Fundações profundas,Infraestrutura,Eng. Civil,2026-09-01,2026-12-18,79,2026-09-01,,2027-01-05,92,6800000,3,0,1,0,6800000,6256000,6756480,18
+5,2.3,Contenções e drenagem,Infraestrutura,Eng. Civil,2026-10-01,2027-01-29,86,2026-10-01,,2027-02-23,74,3900000,3,0,0,20,2925000,2886000,3232320,25
+6,3.1,Estrutura de concreto,Estrutura,Eng. Estruturas,2026-11-02,2027-06-30,172,2026-11-02,,2027-07-12,21,18500000,4,0,1,0,4440000,3885000,4079250,12
+7,3.2,Estrutura metálica cobertura,Estrutura,Eng. Estruturas,2027-03-01,2027-07-30,109,,,2027-07-30,0,7400000,6,0,0,30,0,0,0,0
+8,3.3,Marco: estrutura concluída,Estrutura,Planejamento,2027-06-30,2027-06-30,0,,,2027-06-30,0,0,6,1,1,0,0,0,0,0
+9,4.1,Alvenaria e vedação,Acabamento,Eng. Residente,2027-02-01,2027-08-31,151,,,2027-08-31,0,5600000,6,0,0,12,0,0,0,0
+10,4.2,Instalações elétricas,Instalações,Eng. Elétrica,2027-03-01,2027-09-30,153,,,2027-09-30,0,4900000,6,0,1,0,0,0,0,0
+11,4.3,Instalações hidráulicas,Instalações,Eng. Mecânica,2027-03-15,2027-09-15,132,,,2027-09-15,0,3600000,6,0,0,18,0,0,0,0
+12,4.4,Climatização (HVAC),Instalações,Eng. Mecânica,2027-05-03,2027-10-29,129,,,2027-10-29,0,5200000,10,0,1,0,0,0,0,0
+13,5.1,Revestimentos e pisos,Acabamento,Eng. Residente,2027-06-01,2027-11-30,131,,,2027-12-15,0,6800000,9,0,1,0,0,0,0,15
+14,5.2,Esquadrias e vidros,Acabamento,Suprimentos,2027-06-15,2027-10-15,88,,,2027-10-15,0,4100000,9,0,0,25,0,0,0,0
+15,6.1,Urbanização e paisagismo,Externo,Eng. Civil,2027-08-02,2027-12-17,99,,,2027-12-17,0,2800000,5,0,0,35,0,0,0,0
+16,6.2,Testes e comissionamento,Entrega,Qualidade,2027-11-01,2027-12-31,44,,,2028-01-15,0,950000,12;13,0,1,0,0,0,0,15
+17,6.3,Marco: entrega da obra,Entrega,Planejamento,2027-12-31,2027-12-31,0,,,2028-01-15,0,0,16,1,1,0,0,0,0,15

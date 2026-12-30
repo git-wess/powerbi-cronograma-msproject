@@ -1,0 +1,9 @@
+id_risco,risco,categoria,probabilidade,impacto,tarefa_afetada,plano_resposta,status
+R01,Atraso na entrega de aço estrutural,Suprimentos,Alta,Alto,Estrutura de concreto,Compra antecipada e fornecedor reserva,Aberto
+R02,Chuvas acima da média no período de fundações,Clima,Média,Alto,Fundações profundas,Replanejamento de frentes e drenagem provisória,Em monitoramento
+R03,Reajuste de insumos (cimento e cobre),Custo,Alta,Médio,Instalações elétricas,Trava de preço em contrato e estoque estratégico,Aberto
+R04,Licença ambiental complementar exigida,Regulatório,Baixa,Alto,Contenções e drenagem,Protocolo antecipado e plano B de método executivo,Em monitoramento
+R05,Falta de mão de obra especializada HVAC,Recursos,Média,Médio,Climatização (HVAC),Contratação antecipada de empreiteira,Aberto
+R06,Interferência com concessionária de energia,Externo,Média,Alto,Instalações elétricas,Agenda conjunta e janela de desligamento programada,Aberto
+R07,Greve de transporte de materiais,Externo,Baixa,Médio,Alvenaria e vedação,Estoque mínimo de 15 dias em canteiro,Monitorado
+R08,Retrabalho por incompatibilidade de projetos,Qualidade,Média,Médio,Estrutura metálica cobertura,Compatibilização BIM antes da fabricação,Em mitigação

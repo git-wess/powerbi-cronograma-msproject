@@ -1,0 +1,109 @@
+// ============================================================
+// Medidas DAX — Dashboard Cronograma MS Project (obra fictícia)
+// Status date: 30/12/2026. Cole em Nova medida ou use como
+// referência; os nomes seguem o padrão de relatórios de
+// planejamento e controle (PPC / EVM).
+// ============================================================
+
+// ---------- Valor agregado (EVM) ----------
+BAC = SUM ( cronograma[custo_baseline] )
+
+PV = SUM ( cronograma[valor_planejado_pv] )
+
+EV = SUM ( cronograma[valor_agregado_ev] )
+
+AC = SUM ( cronograma[custo_real_ac] )
+
+SPI (prazo) = DIVIDE ( [EV], [PV] )
+
+CPI (custo) = DIVIDE ( [EV], [AC] )
+
+SV (variação de prazo R$) = [EV] - [PV]
+
+CV (variação de custo R$) = [EV] - [AC]
+
+% Avanço físico = DIVIDE ( [EV], [BAC] )
+
+% Avanço planejado = DIVIDE ( [PV], [BAC] )
+
+% Gasto do orçamento = DIVIDE ( [AC], [BAC] )
+
+// Estimativa no término assumindo CPI atual
+EAC = DIVIDE ( [BAC], [CPI (custo)] )
+
+VAC (variação no término) = [BAC] - [EAC]
+
+// ---------- Cronograma / caminho crítico ----------
+Total de tarefas = COUNTROWS ( cronograma )
+
+Tarefas no caminho crítico =
+CALCULATE ( COUNTROWS ( cronograma ), cronograma[caminho_critico] = 1 )
+
+% Tarefas críticas = DIVIDE ( [Tarefas no caminho crítico], [Total de tarefas] )
+
+Tarefas concluídas =
+CALCULATE ( COUNTROWS ( cronograma ), cronograma[percentual_concluido] = 100 )
+
+Tarefas em andamento =
+CALCULATE (
+    COUNTROWS ( cronograma ),
+    cronograma[percentual_concluido] > 0,
+    cronograma[percentual_concluido] < 100
+)
+
+Tarefas não iniciadas =
+CALCULATE ( COUNTROWS ( cronograma ), cronograma[percentual_concluido] = 0 )
+
+Tarefas atrasadas =
+CALCULATE ( COUNTROWS ( cronograma ), cronograma[desvio_prazo_dias] > 0 )
+
+Maior desvio de prazo (dias) = MAX ( cronograma[desvio_prazo_dias] )
+
+Desvio médio das atrasadas (dias) =
+CALCULATE (
+    AVERAGE ( cronograma[desvio_prazo_dias] ),
+    cronograma[desvio_prazo_dias] > 0
+)
+
+// Tarefa crítica atrasada = risco direto na data de entrega
+Críticas atrasadas =
+CALCULATE (
+    COUNTROWS ( cronograma ),
+    cronograma[caminho_critico] = 1,
+    cronograma[desvio_prazo_dias] > 0
+)
+
+// ---------- Marcos ----------
+Marcos =
+CALCULATE ( COUNTROWS ( cronograma ), cronograma[marco] = 1 )
+
+Próximo marco =
+CALCULATE (
+    MIN ( cronograma[fim_previsto] ),
+    cronograma[marco] = 1,
+    cronograma[percentual_concluido] < 100
+)
+
+Entrega prevista = MAX ( cronograma[fim_previsto] )
+
+Entrega baseline = MAX ( cronograma[fim_baseline] )
+
+Atraso da entrega (dias) = DATEDIFF ( [Entrega baseline], [Entrega prevista], DAY )
+
+// ---------- Físico-financeiro por fase ----------
+% Físico da fase =
+DIVIDE (
+    SUM ( cronograma[valor_agregado_ev] ),
+    SUM ( cronograma[custo_baseline] )
+)
+
+// ---------- Riscos ----------
+Riscos abertos =
+CALCULATE ( COUNTROWS ( riscos ), riscos[status] = "Aberto" )
+
+Riscos altos abertos =
+CALCULATE (
+    COUNTROWS ( riscos ),
+    riscos[status] = "Aberto",
+    riscos[impacto] = "Alto"
+)
